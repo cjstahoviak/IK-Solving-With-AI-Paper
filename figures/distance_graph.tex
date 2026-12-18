@@ -1,0 +1,94 @@
+\begin{tikzpicture}[
+    x={(0.866cm,-0.5cm)}, 
+    y={(0.866cm,0.5cm)}, 
+    z={(0cm,1cm)},
+    font=\large
+]
+    % Load arrows.meta library
+    \usetikzlibrary{arrows.meta}   
+    \usetikzlibrary{calc}    
+    
+    % Define colors
+    \definecolor{lightgray}{RGB}{230,230,230}
+    \definecolor{darkgreen}{RGB}{0,100,0}
+    \definecolor{darkred}{RGB}{200,0,0}
+    \definecolor{darkpink}{RGB}{255,105,180}
+    
+    % Define axis for reference
+    % \coordinate (o) at (0,0,0);
+    % \filldraw[black] (o) circle (2pt);    
+    % \coordinate (x) at (1,0,0);
+    % \filldraw[red] (x) circle (2pt);
+    % \draw[red] (o) -- (x);
+    % \coordinate (y) at (0,1,0);
+    % \filldraw[green] (y) circle (2pt);
+    % \draw[green] (o) -- (y);
+    % \coordinate (z) at (0,0,1);
+    % \filldraw[blue] (z) circle (2pt);
+    % \draw[blue] (o) -- (z);
+    
+    % Define coordinates for all points
+    \coordinate (pu) at (0,0,0);
+    \coordinate (pu_tilde) at (0,0,2);
+    \coordinate (pv) at (0,4,0);
+    \coordinate (pv_tilde) at (0,4,2);
+    \coordinate (pv1_tilde) at (-1,4,2);
+    \coordinate (pv2_tilde) at (1,4,2);
+    \coordinate (n) at (0,2,1);
+    
+    % Calculate midpoints and points for partial arrows
+    \coordinate (mid_pu_tilde_pv1_tilde) at ($(pu_tilde)!0.5!(pv1_tilde)$);
+    \coordinate (mid_pu_tilde_pv2_tilde) at ($(pu_tilde)!0.5!(pv2_tilde)$);
+    
+    % Points for arrow start and end (40% to 60% of the path)
+    \coordinate (arrow1_start) at ($(pu_tilde)!0.3!(pv1_tilde)$);
+    \coordinate (arrow1_end) at ($(pu_tilde)!0.7!(pv1_tilde)$);
+    \coordinate (arrow2_start) at ($(pu_tilde)!0.3!(pv2_tilde)$);
+    \coordinate (arrow2_end) at ($(pu_tilde)!0.7!(pv2_tilde)$);
+    
+    % Draw the gray plane (as a polygon)
+    \fill[lightgray, opacity=0.9] (0,-1,0) -- (0,-1,2) -- (0,5,2) -- (0,5,0) -- cycle;
+    
+    % Draw dashed lines (connections between points)
+    \draw[dashed, blue] (pu_tilde) -- (arrow1_start);
+    \draw[dashed, blue] (arrow1_end) -- (pv1_tilde);
+    \draw[dashed, blue] (pv1_tilde) -- (pu);
+    
+    \draw[dashed, darkgreen] (pu_tilde) -- (arrow2_start);
+    \draw[dashed, darkgreen] (arrow2_end) -- (pv2_tilde);
+    \draw[dashed, darkgreen] (pv2_tilde) -- (pu);
+    
+    % Draw the arrow segments in the middle
+    \draw[-{Latex[fill=darkpink]}, very thick, darkpink] (arrow1_start) -- (arrow1_end);
+    \draw[-{Latex[fill=darkpink]}, very thick, darkpink] (arrow2_start) -- (arrow2_end);
+    
+    % Draw solid lines
+    \draw[thick] (pu) -- (pu_tilde);
+    \draw[thick] (pu_tilde) -- (pv_tilde);
+    \draw[thick] (pv_tilde) -- (pv);
+    \draw[thick] (pv) -- (pu);
+    \draw[thick, blue] (pv) -- (pv1_tilde);
+    \draw[thick, darkgreen] (pv) -- (pv2_tilde);
+    
+    % Draw the normal vector
+    \draw[-{Latex[fill=darkred]}, very thick, darkred] (n) -- ++(1,0,0);
+    
+    % Draw points
+    \filldraw[black] (pu) circle (2pt);
+    \filldraw[black] (pu_tilde) circle (2pt);
+    \filldraw[black] (pv) circle (2pt);
+    \filldraw[black] (pv_tilde) circle (2pt);
+    \filldraw[blue] (pv1_tilde) circle (2pt);
+    \filldraw[darkgreen] (pv2_tilde) circle (2pt);
+    
+    % Add labels
+    \node[below=0.2cm] at (pu) {$\mathbf{p}_u$};
+    \node[above=0.2cm] at (pu_tilde) {$\mathbf{p}_{\tilde{u}}$};
+    \node[below=0.2cm] at (pv) {$\mathbf{p}_v$};
+    \node[above=0.2cm] at (pv_tilde) {$\mathbf{p}_{\tilde{v}}$};
+    \node[above=0.2cm, left] at (pv1_tilde) {$\mathbf{p}_{\tilde{v}_1}$};
+    \node[above=0.2cm, right] at (pv2_tilde) {$\mathbf{p}_{\tilde{v}_2}$};
+    \node[left] at (n) {$\hat{\mathbf{n}}$};
+    \node[above=0.2cm, left] at (mid_pu_tilde_pv1_tilde) {$\mathbf{e}_{\tilde{u},\tilde{v}_1}$};
+    \node[below right] at (mid_pu_tilde_pv2_tilde) {$\mathbf{e}_{\tilde{u},\tilde{v}_2}$};
+\end{tikzpicture}
